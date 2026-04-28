@@ -1,0 +1,28 @@
+{
+  "name": "cobol-bank-api",
+  "version": "1.0.0",
+  "description": "API REST exposant le moteur de transactions bancaires COBOL",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "build:cobol": "bash scripts/build-cobol.sh",
+    "init:data": "bash scripts/init-data.sh",
+    "test": "jest --forceExit",
+    "test:integration": "jest tests/integration --forceExit"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "express-validator": "^7.0.1",
+    "morgan": "^1.10.0",
+    "helmet": "^7.1.0",
+    "cors": "^2.8.5",
+    "uuid": "^9.0.0",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^6.3.4",
+    "nodemon": "^3.0.2"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+logs/
+*.log
+.env
+cobol/data/*.DAT
+cobol/data/*.idx
+cobol/data/*.TMP
+cobol/data/*.TXT
+cobol/bankengn
+cobol/acctinit
+api/node_modules/
+api/logs/
+coverage/

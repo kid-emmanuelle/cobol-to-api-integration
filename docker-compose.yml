@@ -1,0 +1,43 @@
+version: '3.9'
+
+services:
+  cobol-bank-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cobol-bank-api
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      LOG_LEVEL: info
+      ALLOWED_ORIGINS: "http://localhost:3000,http://localhost:8080"
+    volumes:
+      - cobol-data:/app/cobol/data
+      - api-logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # Initialisation des données (one-shot)
+  data-init:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cobol-data-init
+    entrypoint: ["/app/cobol/acctinit"]
+    working_dir: /app/cobol
+    volumes:
+      - cobol-data:/app/cobol/data
+    profiles:
+      - init
+
+volumes:
+  cobol-data:
+    driver: local
+  api-logs:
+    driver: local
